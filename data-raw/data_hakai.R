@@ -1,50 +1,16 @@
 # Builds the Hakai datasets in data/ and their CSVs in data-raw/real/ (diff
 # these to see what a source update changed; refit any fit whose CSV changed).
 #
-# To add a year of data: bump the release tags below and max_year, rerun
+# To add a year of data: bump the release tags and max_year in
+# data-raw/hakai_pkg.R, rerun
 # data-raw/supplement_hakai.R for the new canopy and isotopes, then run
 #   KELPBIODATA_SITE_KEY=<csv> Rscript data-raw/data_hakai.R
 #
 # Sites are written as IDs from the private site key (see data-raw/site_key.R).
 
 source("data-raw/site_key.R")
-
-nereo_pkg <- list(
-  repo = "Nereocystis_kelp_canopy_productivity",
-  tag = "v1.3.0"
-)
-macro_pkg <- list(
-  repo = "Macrocystis_kelp_canopy_productivity",
-  tag = "macrov1.4.0"
-)
-
-# Last year both species' packages cover.
-max_year <- 2025L
-
-download_dir <- file.path(tempdir(), "hakai")
-
-read_pkg <- function(pkg, file, ...) {
-  path <- file.path(download_dir, pkg$repo, pkg$tag, file)
-  if (!file.exists(path)) {
-    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
-    url <- stringr::str_c(
-      "https://raw.githubusercontent.com/HakaiInstitute",
-      pkg$repo,
-      pkg$tag,
-      "data",
-      file,
-      sep = "/"
-    )
-    utils::download.file(url, path, mode = "wb", quiet = TRUE)
-  }
-  readr::read_csv(
-    path,
-    na = c("", "NA", "na"),
-    show_col_types = FALSE,
-    progress = FALSE,
-    ...
-  )
-}
+source("data-raw/hakai_pkg.R")
+source("data-raw/density_hakai.R")
 
 read_supplement <- function(file, ...) {
   readr::read_csv(
@@ -54,9 +20,6 @@ read_supplement <- function(file, ...) {
     ...
   )
 }
-
-year_of <- function(date) as.integer(format(date, "%Y"))
-month_of <- function(date) as.integer(format(date, "%m"))
 
 write_real <- function(data, name) {
   dir.create("data-raw/real", showWarnings = FALSE)
@@ -120,13 +83,7 @@ size_sample_hakai_nereo <- dplyr::bind_rows(
     year = year_of(date)
   )
 
-# Site-years sized only by cumulative blade length, which kelpbio cannot use;
-# their surveys are dropped.
-cbl_only_nereo <- read_pkg(nereo_pkg, "nereo_metrics.csv") |>
-  dplyr::mutate(date = as.Date(date1)) |>
-  dplyr::filter(year_of(date) <= max_year, !is.na(bladeL1), bladeL1 > 0) |>
-  dplyr::distinct(site = site_id(site), year = year_of(date)) |>
-  dplyr::anti_join(size_sample_hakai_nereo, by = c("site", "year"))
+cbl_only_nereo <- cbl_only_nereo(size_sample_hakai_nereo)
 
 # Wet/dry ----------------------------------------------------------------------
 
@@ -270,42 +227,7 @@ weight_hakai_macro <- plant_fronds_macro |>
 
 # In situ surveys --------------------------------------------------------------
 
-# Pairs each canopy map (flight date) with the nearest in situ survey of its
-# site and year within 21 days.
-pair_dives <- function(species, dives) {
-  read_supplement("plot_canopy_hakai.csv") |>
-    dplyr::filter(species == .env$species) |>
-    dplyr::inner_join(
-      dives,
-      by = c("site", "year"),
-      relationship = "many-to-many"
-    ) |>
-    dplyr::mutate(lag_days = as.numeric(date_dive - date_drone)) |>
-    dplyr::slice_min(
-      abs(lag_days),
-      n = 1,
-      with_ties = FALSE,
-      by = c(site, date_drone)
-    ) |>
-    dplyr::filter(abs(lag_days) <= 21) |>
-    dplyr::arrange(site, year)
-}
-
-dives_nereo <- read_pkg(nereo_pkg, "nereo_density.csv") |>
-  dplyr::filter(year_of(date) <= max_year) |>
-  dplyr::summarise(
-    plants = sum(stipeD, na.rm = TRUE),
-    survey_area_m2 = sum(area, na.rm = TRUE),
-    .by = c(site, date)
-  ) |>
-  dplyr::transmute(
-    site = site_id(site),
-    year = year_of(date),
-    date_dive = date,
-    plants,
-    survey_area_m2
-  ) |>
-  dplyr::arrange(site, year, date_dive)
+dives_nereo <- dives_nereo()
 
 survey_hakai_nereo <- pair_dives("nereo", dives_nereo) |>
   dplyr::anti_join(cbl_only_nereo, by = c("site", "year")) |>
@@ -321,64 +243,17 @@ survey_hakai_nereo <- pair_dives("nereo", dives_nereo) |>
   )
 stopifnot(!anyDuplicated(survey_hakai_nereo$survey_id))
 
-# Fractional transects are 2018 extra lines, dropped on Hakai's instruction.
-density_macro <- read_pkg(macro_pkg, "macro_density.csv") |>
-  dplyr::mutate(
-    date = if (all(is.na(date))) date else dplyr::coalesce(date, min(date, na.rm = TRUE)),
-    .by = c(period, site, transect, side)
-  )
-stopifnot(!anyNA(density_macro$date))
-density_macro <- density_macro |>
-  dplyr::filter(
-    year_of(date) <= max_year,
-    transect %% 1 == 0,
-    !is.na(transect_length)
-  ) |>
-  dplyr::mutate(site = site_id(site))
+density_macro <- density_macro()
+transects_macro <- transects_macro(density_macro)
+dives_macro <- dives_macro(transects_macro)
 
-# Edge plants (C_P_T "P") count half; transects are 2 m wide.
-transects_macro <- density_macro |>
-  dplyr::mutate(
-    plant = dplyr::case_when(
-      is.na(fronds_1m) | fronds_1m == 0 ~ 0,
-      C_P_T %in% "P" ~ 0.5,
-      .default = 1
-    )
-  ) |>
-  dplyr::summarise(
-    plants = round(sum(plant)),
-    area = dplyr::first(transect_length) * 2,
-    .by = c(site, date, transect)
-  )
-
-dives_macro <- transects_macro |>
-  dplyr::summarise(
-    plants = sum(plants),
-    lines = dplyr::n(),
-    survey_area_m2 = sum(area),
-    .by = c(site, date)
-  ) |>
-  dplyr::transmute(
-    site,
-    year = year_of(date),
-    date_dive = date,
-    plants,
-    lines,
-    survey_area_m2
-  ) |>
-  dplyr::arrange(site, year, date_dive)
-
-# Plots HAK011 and HAK042 share one canopy map, so they are one site, HAK012,
-# with two surveys a year, each identified by its plot.
+# Plots HAK011 and HAK042 are one site (site_macro()), with two surveys a
+# year, each identified by its plot.
 survey_hakai_macro <- pair_dives("macro", dives_macro) |>
   dplyr::transmute(
     survey_id = stringr::str_c(site, year, sep = " "),
     plot = site,
-    site = dplyr::if_else(
-      site %in% c("HAK011", "HAK042"),
-      "HAK012",
-      site
-    ),
+    site = site_macro(site),
     year,
     survey_area_m2,
     plot_area_m2,
@@ -390,30 +265,10 @@ survey_hakai_macro <- pair_dives("macro", dives_macro) |>
   )
 stopifnot(!anyDuplicated(survey_hakai_macro$survey_id))
 
-size_census_hakai_macro <- density_macro |>
-  dplyr::filter(!is.na(fronds_1m), fronds_1m >= 1) |>
-  dplyr::semi_join(transects_macro, by = c("site", "date", "transect")) |>
-  dplyr::inner_join(
-    dplyr::select(survey_hakai_macro, survey_id, site = plot, date = date_dive),
-    by = c("site", "date")
-  ) |>
-  dplyr::transmute(
-    survey_id,
-    fronds = as.integer(fronds_1m),
-    partial = C_P_T %in% "P"
-  )
-
-# The census must match each survey's count, up to per-transect rounding.
-census_check_macro <- size_census_hakai_macro |>
-  dplyr::summarise(
-    census = sum(dplyr::if_else(partial, 0.5, 1)),
-    .by = survey_id
-  ) |>
-  dplyr::right_join(survey_hakai_macro, by = "survey_id") |>
-  dplyr::mutate(census = dplyr::coalesce(census, 0))
-stopifnot(
-  abs(census_check_macro$census - census_check_macro$plants) <=
-    0.5 * census_check_macro$lines
+size_census_hakai_macro <- census_macro(
+  density_macro,
+  transects_macro,
+  survey_hakai_macro
 )
 
 survey_hakai_macro <- dplyr::select(
