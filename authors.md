@@ -14,7 +14,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/HakaiInstitute/kelpbiodata/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/HakaiInstitute/kelpbiodata/blob/v0.1.0/inst/CITATION)
 
 Dalgarno S (2026). *kelpbiodata: Kelp Biomass Data and Reference Model
 Fits for 'kelpbio'*. R package version 0.1.0,
