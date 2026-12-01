@@ -1,8 +1,10 @@
 # Hakai Institute Nereocystis wet/dry fit
 
-A fit of `kelpbio::kb_fit_wetdry_nereo()` to Hakai Institute tissue
-samples in British Columbia, all months and tissues pooled, for
-converting wet biomass to dry without fitting a wet/dry model.
+A fit of
+[`kelpbio::kb_fit_wetdry_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_wetdry_nereo.html)
+to Hakai Institute tissue samples in British Columbia, all months and
+tissues pooled, for converting wet biomass to dry without fitting a
+wet/dry model.
 
 ## Usage
 
@@ -30,7 +32,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_wetdry_nereo()` and
+[`kelpbio::kb_fit_wetdry_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_wetdry_nereo.html)
+and
 [data_wetdry_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/data_wetdry_hakai_nereo.md)
 for the data.
 

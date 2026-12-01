@@ -1,11 +1,14 @@
 # Hakai Institute Nereocystis cover calibration fit
 
-A fit of `kelpbio::kb_fit_cover_calibration_nereo()` to Hakai Institute
-in situ surveys in British Columbia, each paired with a drone flight,
-for predicting canopy biomass with
-`kelpbio::kb_predict_biomass_canopy()` without fitting a calibration.
-Each survey's wet biomass per m² is predicted by
-`kelpbio::kb_predict_biomass_in_situ()` from
+A fit of
+[`kelpbio::kb_fit_cover_calibration_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_cover_calibration_nereo.html)
+to Hakai Institute in situ surveys in British Columbia, each paired with
+a drone flight, for predicting canopy biomass with
+[`kelpbio::kb_predict_biomass_canopy()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_predict_biomass_canopy.html)
+without fitting a calibration. Each survey's wet biomass per m² is
+predicted by
+[`kelpbio::kb_predict_biomass_in_situ()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_predict_biomass_in_situ.html)
+from
 [fit_weight_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/fit_weight_hakai_nereo.md)
 and
 [fit_size_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/fit_size_hakai_nereo.md).
@@ -38,7 +41,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_cover_calibration_nereo()` and
+[`kelpbio::kb_fit_cover_calibration_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_cover_calibration_nereo.html)
+and
 [data_in_situ_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/data_in_situ_hakai_nereo.md)
 for the surveys.
 

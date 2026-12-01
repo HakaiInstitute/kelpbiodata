@@ -1,11 +1,14 @@
 # Hakai Institute Macrocystis cover calibration fit
 
-A fit of `kelpbio::kb_fit_cover_calibration_macro()` to Hakai Institute
-in situ surveys in British Columbia, each paired with a drone flight,
-for predicting canopy biomass with
-`kelpbio::kb_predict_biomass_canopy()` without fitting a calibration.
-Each survey's wet biomass per m² is predicted by
-`kelpbio::kb_predict_biomass_in_situ()` from
+A fit of
+[`kelpbio::kb_fit_cover_calibration_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_cover_calibration_macro.html)
+to Hakai Institute in situ surveys in British Columbia, each paired with
+a drone flight, for predicting canopy biomass with
+[`kelpbio::kb_predict_biomass_canopy()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_predict_biomass_canopy.html)
+without fitting a calibration. Each survey's wet biomass per m² is
+predicted by
+[`kelpbio::kb_predict_biomass_in_situ()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_predict_biomass_in_situ.html)
+from
 [fit_weight_hakai_macro](https://hakaiinstitute.github.io/kelpbiodata/reference/fit_weight_hakai_macro.md)
 and every plant counted on its transects with at least one frond at 1 m;
 the plants of site `"HAK012"` take the weight effect of `"HAK042"`, one
@@ -37,7 +40,7 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_cover_calibration_macro()`,
+[`kelpbio::kb_fit_cover_calibration_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_cover_calibration_macro.html),
 [data_in_situ_hakai_macro](https://hakaiinstitute.github.io/kelpbiodata/reference/data_in_situ_hakai_macro.md)
 for the surveys, and
 [data_size_census_hakai_macro](https://hakaiinstitute.github.io/kelpbiodata/reference/data_size_census_hakai_macro.md)

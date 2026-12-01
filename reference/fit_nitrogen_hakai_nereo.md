@@ -1,8 +1,10 @@
 # Hakai Institute Nereocystis nitrogen fit
 
-A fit of `kelpbio::kb_fit_nitrogen_nereo()` to Hakai Institute tissue
-samples in British Columbia, all months and tissues pooled, for
-converting dry biomass to nitrogen without fitting a nitrogen model.
+A fit of
+[`kelpbio::kb_fit_nitrogen_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_nitrogen_nereo.html)
+to Hakai Institute tissue samples in British Columbia, all months and
+tissues pooled, for converting dry biomass to nitrogen without fitting a
+nitrogen model.
 
 ## Usage
 
@@ -30,7 +32,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_nitrogen_nereo()` and
+[`kelpbio::kb_fit_nitrogen_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_nitrogen_nereo.html)
+and
 [data_nitrogen_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/data_nitrogen_hakai_nereo.md)
 for the data.
 

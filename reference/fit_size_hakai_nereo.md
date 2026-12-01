@@ -1,8 +1,9 @@
 # Hakai Institute Nereocystis size fit
 
-A fit of `kelpbio::kb_fit_size_nereo()` to maximum sub-bulb diameters
-measured in July and August, the peak season, in Hakai Institute surveys
-in British Columbia.
+A fit of
+[`kelpbio::kb_fit_size_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_size_nereo.html)
+to maximum sub-bulb diameters measured in July and August, the peak
+season, in Hakai Institute surveys in British Columbia.
 
 ## Usage
 
@@ -29,7 +30,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_size_nereo()` and
+[`kelpbio::kb_fit_size_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_size_nereo.html)
+and
 [data_size_sample_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/data_size_sample_hakai_nereo.md)
 for the data.
 

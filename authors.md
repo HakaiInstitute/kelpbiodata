@@ -17,14 +17,14 @@ Source:
 [`inst/CITATION`](https://github.com/HakaiInstitute/kelpbiodata/blob/main/inst/CITATION)
 
 Dalgarno S (2026). *kelpbiodata: Kelp Biomass Data and Reference Model
-Fits for 'kelpbio'*. R package version 0.0.0.9000,
+Fits for 'kelpbio'*. R package version 0.1.0,
 <https://github.com/HakaiInstitute/kelpbiodata>.
 
     @Manual{,
       title = {kelpbiodata: Kelp Biomass Data and Reference Model Fits for 'kelpbio'},
       author = {Seb Dalgarno},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://github.com/HakaiInstitute/kelpbiodata},
     }
 

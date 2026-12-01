@@ -1,8 +1,10 @@
 # Hakai Institute Nereocystis carbon fit
 
-A fit of `kelpbio::kb_fit_carbon_nereo()` to Hakai Institute tissue
-samples in British Columbia, all months and tissues pooled, for
-converting dry biomass to carbon without fitting a carbon model.
+A fit of
+[`kelpbio::kb_fit_carbon_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_carbon_nereo.html)
+to Hakai Institute tissue samples in British Columbia, all months and
+tissues pooled, for converting dry biomass to carbon without fitting a
+carbon model.
 
 ## Usage
 
@@ -30,7 +32,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_carbon_nereo()` and
+[`kelpbio::kb_fit_carbon_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_carbon_nereo.html)
+and
 [data_carbon_hakai_nereo](https://hakaiinstitute.github.io/kelpbiodata/reference/data_carbon_hakai_nereo.md)
 for the data.
 

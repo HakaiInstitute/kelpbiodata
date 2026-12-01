@@ -1,7 +1,8 @@
 # Hakai Institute Macrocystis weight fit
 
-A fit of `kelpbio::kb_fit_weight_macro()` to plants harvested by the
-Hakai Institute in British Columbia.
+A fit of
+[`kelpbio::kb_fit_weight_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_weight_macro.html)
+to plants harvested by the Hakai Institute in British Columbia.
 
 ## Usage
 
@@ -29,7 +30,8 @@ Licensed under [CC BY
 
 ## See also
 
-`kelpbio::kb_fit_weight_macro()` and
+[`kelpbio::kb_fit_weight_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_weight_macro.html)
+and
 [data_weight_hakai_macro](https://hakaiinstitute.github.io/kelpbiodata/reference/data_weight_hakai_macro.md)
 for the data.
 
