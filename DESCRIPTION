@@ -1,6 +1,6 @@
 Package: kelpbiodata
 Title: Kelp Biomass Data and Reference Model Fits for 'kelpbio'
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: c(
     person("Seb", "Dalgarno", , "seb@poissonconsulting.ca", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-3658-4517")),
@@ -17,7 +17,7 @@ BugReports: https://github.com/HakaiInstitute/kelpbiodata/issues
 Depends:
     R (>= 4.2.0)
 Suggests:
-    kelpbio
+    kelpbio (>= 0.1.0)
 Remotes:
     HakaiInstitute/kelpbio
 Config/roxygen2/version: 8.1.0.9000
