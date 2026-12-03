@@ -14,8 +14,8 @@ fit_wetdry_hakai_macro
 }
 \description{
 A fit of \code{kelpbio::kb_fit_wetdry_macro()} to Hakai Institute tissue samples
-in British Columbia, all months and tissues pooled, for converting wet
-biomass to dry without fitting a wet/dry model.
+in British Columbia, July and August samples with all tissues pooled, for
+converting wet biomass to dry without fitting a wet/dry model.
 }
 \section{Attribution}{
 

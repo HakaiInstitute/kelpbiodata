@@ -5,7 +5,7 @@
 \alias{data_weight_hakai_nereo}
 \title{Hakai Institute Nereocystis weight data}
 \format{
-A tibble with 1184 rows and columns:
+A tibble with 1164 rows and columns:
 \describe{
 \item{diameter_mm}{Maximum sub-bulb diameter (mm).}
 \item{weight_kg}{Wet weight (kg).}
@@ -22,7 +22,7 @@ data_weight_hakai_nereo
 }
 \description{
 Diameters and wet weights of plants harvested by the Hakai Institute in
-British Columbia after day of year 140, measured at the maximum sub-bulb
+British Columbia in July and August, measured at the maximum sub-bulb
 diameter, one row per plant.
 }
 \section{Attribution}{

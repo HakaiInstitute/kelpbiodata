@@ -2,15 +2,18 @@
 # census built from them; sourced, after data-raw/hakai_pkg.R and
 # data-raw/site_key.R, by data-raw/data_hakai.R and data-raw/workbook_hakai.R.
 
-# Pairs each canopy map (flight date) with the nearest in situ survey of its
-# site and year within 21 days.
+# Pairs each peak-season canopy map (flight date) with the nearest in situ
+# survey of its site and year within 21 days.
 pair_dives <- function(species, dives) {
   readr::read_csv(
     "data-raw/supplement/plot_canopy_hakai.csv",
     show_col_types = FALSE,
     progress = FALSE
   ) |>
-    dplyr::filter(species == .env$species) |>
+    dplyr::filter(
+      species == .env$species,
+      month_of(date_drone) %in% peak_months
+    ) |>
     dplyr::inner_join(
       dives,
       by = c("site", "year"),

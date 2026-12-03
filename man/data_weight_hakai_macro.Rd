@@ -5,7 +5,7 @@
 \alias{data_weight_hakai_macro}
 \title{Hakai Institute Macrocystis weight data}
 \format{
-A tibble with 292 rows and columns:
+A tibble with 287 rows and columns:
 \describe{
 \item{fronds}{Fronds reaching 1 m above the holdfast, an integer.}
 \item{weight_kg}{Wet weight (kg).}
@@ -22,7 +22,7 @@ data_weight_hakai_macro
 }
 \description{
 Frond counts and wet weights of plants harvested by the Hakai Institute in
-British Columbia, one row per plant.
+British Columbia in July and August, one row per plant.
 }
 \section{Attribution}{
 

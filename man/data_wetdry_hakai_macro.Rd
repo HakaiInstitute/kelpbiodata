@@ -5,7 +5,7 @@
 \alias{data_wetdry_hakai_macro}
 \title{Hakai Institute Macrocystis wet/dry data}
 \format{
-A tibble with 215 rows and columns:
+A tibble with 121 rows and columns:
 \describe{
 \item{wet_mass_g}{Wet mass of the sample (g).}
 \item{dry_mass_g}{Dry mass of the sample (g).}
@@ -19,8 +19,8 @@ Hakai Institute, \emph{Macrocystis} kelp canopy productivity, version
 data_wetdry_hakai_macro
 }
 \description{
-Wet and dry masses of Hakai Institute tissue samples in British Columbia, all
-months and tissues pooled, one row per tissue sample.
+Wet and dry masses of Hakai Institute tissue samples in British Columbia,
+July and August samples with all tissues pooled, one row per tissue sample.
 }
 \section{Attribution}{
 

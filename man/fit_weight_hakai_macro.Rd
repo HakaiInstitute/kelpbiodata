@@ -14,7 +14,7 @@ fit_weight_hakai_macro
 }
 \description{
 A fit of \code{kelpbio::kb_fit_weight_macro()} to plants harvested by the Hakai
-Institute in British Columbia.
+Institute in British Columbia in July and August.
 }
 \section{Attribution}{
 

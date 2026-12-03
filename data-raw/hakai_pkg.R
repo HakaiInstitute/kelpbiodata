@@ -42,3 +42,7 @@ read_pkg <- function(pkg, file, ...) {
 
 year_of <- function(date) as.integer(format(date, "%Y"))
 month_of <- function(date) as.integer(format(date, "%m"))
+
+# The peak-season months of the in situ surveys and canopy maps. No model has a
+# month effect, so every dataset and canopy map is limited to these months.
+peak_months <- 7:8
