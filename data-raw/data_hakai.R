@@ -38,7 +38,8 @@ drop_outliers <- function(data, weight, predictor) {
 
 # Nereocystis weight -----------------------------------------------------------
 
-# The outlier screen uses all dates; early-season harvests are dropped after.
+# The outlier screen uses all dates; harvests outside the peak season are
+# dropped after.
 weight_hakai_nereo <- read_pkg(nereo_pkg, "nereo_harvest.csv") |>
   dplyr::filter(year_of(date) <= max_year) |>
   dplyr::mutate(weight = stipeW + bladeW) |>
@@ -49,7 +50,7 @@ weight_hakai_nereo <- read_pkg(nereo_pkg, "nereo_harvest.csv") |>
     weight > 0
   ) |>
   drop_outliers("weight", "Sbulb_max") |>
-  dplyr::filter(as.integer(format(date, "%j")) > 140) |>
+  dplyr::filter(month_of(date) %in% peak_months) |>
   dplyr::transmute(
     diameter_mm = Sbulb_max,
     weight_kg = round(weight, 3),
@@ -59,8 +60,7 @@ weight_hakai_nereo <- read_pkg(nereo_pkg, "nereo_harvest.csv") |>
 
 # Nereocystis size -------------------------------------------------------------
 
-# Diameters <= 1 mm are placeholders. July and August only: the size model has
-# no month effect.
+# Diameters <= 1 mm are placeholders.
 size_only_nereo <- read_pkg(nereo_pkg, "nereo_size.csv")
 size_tagged_nereo <- read_pkg(nereo_pkg, "metrics_long.csv") |>
   dplyr::filter(!is.na(Sbulb_max)) |>
@@ -75,7 +75,7 @@ size_sample_hakai_nereo <- dplyr::bind_rows(
     year_of(date) <= max_year,
     !is.na(Sbulb_max),
     Sbulb_max > 1,
-    month_of(date) %in% 7:8
+    month_of(date) %in% peak_months
   ) |>
   dplyr::transmute(
     diameter_mm = Sbulb_max,
@@ -113,6 +113,7 @@ wetdry_hakai <- read_pkg(
   dplyr::filter(
     !is.na(wet_mass),
     !is.na(dry_mass),
+    month_of(date) %in% peak_months,
     wet_mass > 0,
     dry_mass > 0,
     !stringr::str_detect(
@@ -154,6 +155,7 @@ carbon_hakai <- function(taxon) {
   isotopes_hakai |>
     dplyr::filter(
       taxon_code == taxon,
+      month_of(date_collected) %in% peak_months,
       amount_C / (weight * 1000) > 0.10,
       amount_C / (weight * 1000) < 0.50
     ) |>
@@ -164,6 +166,7 @@ nitrogen_hakai <- function(taxon) {
   isotopes_hakai |>
     dplyr::filter(
       taxon_code == taxon,
+      month_of(date_collected) %in% peak_months,
       amount_N / (weight * 1000) > 0.002,
       amount_N / (weight * 1000) < 0.05
     ) |>
@@ -179,7 +182,8 @@ nitrogen_hakai_macro <- nitrogen_hakai("MACP")
 
 # Weights are by whole frond before 2019 and by section from 2019. Rows noted
 # "extra biomass for plant" add to the plant; "for the entire site" belong to
-# no plant. 2014 plants were harvested at the surface only.
+# no plant. 2014 plants were harvested at the surface only. As for Nereocystis,
+# the outlier screen uses all dates.
 harvest_macro <- read_pkg(macro_pkg, "macro_harvest.csv") |>
   dplyr::filter(year_of(date) != 2014) |>
   dplyr::mutate(
@@ -218,6 +222,7 @@ weight_hakai_macro <- plant_fronds_macro |>
   dplyr::filter(fronds >= 1, weight > 0) |>
   dplyr::arrange(site, date, tag) |>
   drop_outliers("weight", "fronds") |>
+  dplyr::filter(month_of(date) %in% peak_months) |>
   dplyr::transmute(
     fronds = as.integer(fronds),
     weight_kg = round(weight, 3),

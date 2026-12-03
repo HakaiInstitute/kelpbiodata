@@ -14,7 +14,7 @@ fit_weight_hakai_nereo
 }
 \description{
 A fit of \code{kelpbio::kb_fit_weight_nereo()} to plants harvested by the Hakai
-Institute in British Columbia after day of year 140, measured at the maximum
+Institute in British Columbia in July and August, measured at the maximum
 sub-bulb diameter.
 }
 \section{Attribution}{

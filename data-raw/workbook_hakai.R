@@ -70,11 +70,13 @@ if (!nzchar(local_dir) || !dir.exists(local_dir)) {
   )
 }
 
+# Peak-season maps only, as for the cover calibration (pair_dives()).
 site_canopy <- readr::read_csv(
   file.path(local_dir, "site_canopy_hakai.csv"),
   show_col_types = FALSE,
   progress = FALSE
-)
+) |>
+  dplyr::filter(month_of(date_drone) %in% peak_months)
 
 # The canopy maps of a species at its monitoring sites: the sites of its
 # calibration surveys (`surveys` with canopy columns). Maps of the species at

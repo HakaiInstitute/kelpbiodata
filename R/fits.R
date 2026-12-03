@@ -2,8 +2,8 @@
 #' Hakai Institute Macrocystis carbon fit
 #'
 #' A fit of `kelpbio::kb_fit_carbon_macro()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to carbon without fitting a carbon model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to carbon without fitting a carbon model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_carbon_macro", "kb_fit_carbon", "kb_fit")`. The data are in
@@ -18,8 +18,8 @@
 #' Hakai Institute Nereocystis carbon fit
 #'
 #' A fit of `kelpbio::kb_fit_carbon_nereo()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to carbon without fitting a carbon model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to carbon without fitting a carbon model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_carbon_nereo", "kb_fit_carbon", "kb_fit")`. The data are in
@@ -77,8 +77,8 @@
 #' Hakai Institute Macrocystis nitrogen fit
 #'
 #' A fit of `kelpbio::kb_fit_nitrogen_macro()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to nitrogen without fitting a nitrogen model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to nitrogen without fitting a nitrogen model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_nitrogen_macro", "kb_fit_nitrogen", "kb_fit")`. The data are in
@@ -93,8 +93,8 @@
 #' Hakai Institute Nereocystis nitrogen fit
 #'
 #' A fit of `kelpbio::kb_fit_nitrogen_nereo()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to nitrogen without fitting a nitrogen model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to nitrogen without fitting a nitrogen model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_nitrogen_nereo", "kb_fit_nitrogen", "kb_fit")`. The data are in
@@ -124,7 +124,7 @@
 #' Hakai Institute Macrocystis weight fit
 #'
 #' A fit of `kelpbio::kb_fit_weight_macro()` to plants harvested by the Hakai
-#' Institute in British Columbia.
+#' Institute in British Columbia in July and August.
 #'
 #' @format An object of class
 #'   `c("kb_fit_weight_macro", "kb_fit_weight", "kb_fit")`. The data are in
@@ -139,7 +139,7 @@
 #' Hakai Institute Nereocystis weight fit
 #'
 #' A fit of `kelpbio::kb_fit_weight_nereo()` to plants harvested by the Hakai
-#' Institute in British Columbia after day of year 140, measured at the maximum
+#' Institute in British Columbia in July and August, measured at the maximum
 #' sub-bulb diameter.
 #'
 #' @format An object of class
@@ -155,8 +155,8 @@
 #' Hakai Institute Macrocystis wet/dry fit
 #'
 #' A fit of `kelpbio::kb_fit_wetdry_macro()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting wet
-#' biomass to dry without fitting a wet/dry model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting wet biomass to dry without fitting a wet/dry model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_wetdry_macro", "kb_fit_wetdry", "kb_fit")`. The data are in
@@ -171,8 +171,8 @@
 #' Hakai Institute Nereocystis wet/dry fit
 #'
 #' A fit of `kelpbio::kb_fit_wetdry_nereo()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting wet
-#' biomass to dry without fitting a wet/dry model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting wet biomass to dry without fitting a wet/dry model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_wetdry_nereo", "kb_fit_wetdry", "kb_fit")`. The data are in

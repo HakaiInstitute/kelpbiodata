@@ -5,7 +5,7 @@
 \alias{data_nitrogen_hakai_macro}
 \title{Hakai Institute Macrocystis nitrogen data}
 \format{
-A tibble with 191 rows and columns:
+A tibble with 63 rows and columns:
 \describe{
 \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 \item{nitrogen_mass_ug}{Nitrogen measured in the sample (µg).}
@@ -19,7 +19,8 @@ data_nitrogen_hakai_macro
 }
 \description{
 Sample and nitrogen masses of Hakai Institute tissue samples in British
-Columbia, all months and tissues pooled, one row per dried tissue sample.
+Columbia, July and August samples with all tissues pooled, one row per dried
+tissue sample.
 }
 \section{Attribution}{
 

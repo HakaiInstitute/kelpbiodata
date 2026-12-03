@@ -2,9 +2,10 @@
 #' Hakai Institute Macrocystis carbon data
 #'
 #' Sample and carbon masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 190 rows and columns:
+#' @format A tibble with 63 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{carbon_mass_ug}{Carbon measured in the sample (µg).}
@@ -19,9 +20,10 @@
 #' Hakai Institute Nereocystis carbon data
 #'
 #' Sample and carbon masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 185 rows and columns:
+#' @format A tibble with 74 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{carbon_mass_ug}{Carbon measured in the sample (µg).}
@@ -98,9 +100,10 @@
 #' Hakai Institute Macrocystis nitrogen data
 #'
 #' Sample and nitrogen masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 191 rows and columns:
+#' @format A tibble with 63 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{nitrogen_mass_ug}{Nitrogen measured in the sample (µg).}
@@ -115,9 +118,10 @@
 #' Hakai Institute Nereocystis nitrogen data
 #'
 #' Sample and nitrogen masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 188 rows and columns:
+#' @format A tibble with 76 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{nitrogen_mass_ug}{Nitrogen measured in the sample (µg).}
@@ -174,9 +178,9 @@
 #' Hakai Institute Macrocystis weight data
 #'
 #' Frond counts and wet weights of plants harvested by the Hakai Institute in
-#' British Columbia, one row per plant.
+#' British Columbia in July and August, one row per plant.
 #'
-#' @format A tibble with 292 rows and columns:
+#' @format A tibble with 287 rows and columns:
 #' \describe{
 #'   \item{fronds}{Fronds reaching 1 m above the holdfast, an integer.}
 #'   \item{weight_kg}{Wet weight (kg).}
@@ -194,10 +198,10 @@
 #' Hakai Institute Nereocystis weight data
 #'
 #' Diameters and wet weights of plants harvested by the Hakai Institute in
-#' British Columbia after day of year 140, measured at the maximum sub-bulb
+#' British Columbia in July and August, measured at the maximum sub-bulb
 #' diameter, one row per plant.
 #'
-#' @format A tibble with 1184 rows and columns:
+#' @format A tibble with 1164 rows and columns:
 #' \describe{
 #'   \item{diameter_mm}{Maximum sub-bulb diameter (mm).}
 #'   \item{weight_kg}{Wet weight (kg).}
@@ -214,10 +218,10 @@
 # Built by data-raw/data_hakai.R.
 #' Hakai Institute Macrocystis wet/dry data
 #'
-#' Wet and dry masses of Hakai Institute tissue samples in British Columbia, all
-#' months and tissues pooled, one row per tissue sample.
+#' Wet and dry masses of Hakai Institute tissue samples in British Columbia,
+#' July and August samples with all tissues pooled, one row per tissue sample.
 #'
-#' @format A tibble with 215 rows and columns:
+#' @format A tibble with 121 rows and columns:
 #' \describe{
 #'   \item{wet_mass_g}{Wet mass of the sample (g).}
 #'   \item{dry_mass_g}{Dry mass of the sample (g).}
@@ -232,10 +236,10 @@
 # Built by data-raw/data_hakai.R.
 #' Hakai Institute Nereocystis wet/dry data
 #'
-#' Wet and dry masses of Hakai Institute tissue samples in British Columbia, all
-#' months and tissues pooled, one row per tissue sample.
+#' Wet and dry masses of Hakai Institute tissue samples in British Columbia,
+#' July and August samples with all tissues pooled, one row per tissue sample.
 #'
-#' @format A tibble with 323 rows and columns:
+#' @format A tibble with 210 rows and columns:
 #' \describe{
 #'   \item{wet_mass_g}{Wet mass of the sample (g).}
 #'   \item{dry_mass_g}{Dry mass of the sample (g).}

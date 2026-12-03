@@ -14,8 +14,8 @@ fit_carbon_hakai_macro
 }
 \description{
 A fit of \code{kelpbio::kb_fit_carbon_macro()} to Hakai Institute tissue samples
-in British Columbia, all months and tissues pooled, for converting dry
-biomass to carbon without fitting a carbon model.
+in British Columbia, July and August samples with all tissues pooled, for
+converting dry biomass to carbon without fitting a carbon model.
 }
 \section{Attribution}{
 
