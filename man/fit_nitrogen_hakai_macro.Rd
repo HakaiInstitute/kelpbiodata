@@ -14,8 +14,8 @@ fit_nitrogen_hakai_macro
 }
 \description{
 A fit of \code{kelpbio::kb_fit_nitrogen_macro()} to Hakai Institute tissue samples
-in British Columbia, all months and tissues pooled, for converting dry
-biomass to nitrogen without fitting a nitrogen model.
+in British Columbia, July and August samples with all tissues pooled, for
+converting dry biomass to nitrogen without fitting a nitrogen model.
 }
 \section{Attribution}{
 

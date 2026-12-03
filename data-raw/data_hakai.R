@@ -160,10 +160,14 @@ carbon_hakai <- function(taxon) {
     dplyr::transmute(sample_mass_mg = weight, carbon_mass_ug = amount_C)
 }
 
+# Nitrogen is lowest in July and rises again from late August, so only July and
+# August samples are kept: the nitrogen model has no month effect, and the in
+# situ surveys and canopy maps are made in those months.
 nitrogen_hakai <- function(taxon) {
   isotopes_hakai |>
     dplyr::filter(
       taxon_code == taxon,
+      month_of(date_collected) %in% 7:8,
       amount_N / (weight * 1000) > 0.002,
       amount_N / (weight * 1000) < 0.05
     ) |>

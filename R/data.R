@@ -98,9 +98,10 @@
 #' Hakai Institute Macrocystis nitrogen data
 #'
 #' Sample and nitrogen masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 191 rows and columns:
+#' @format A tibble with 63 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{nitrogen_mass_ug}{Nitrogen measured in the sample (µg).}
@@ -115,9 +116,10 @@
 #' Hakai Institute Nereocystis nitrogen data
 #'
 #' Sample and nitrogen masses of Hakai Institute tissue samples in British
-#' Columbia, all months and tissues pooled, one row per dried tissue sample.
+#' Columbia, July and August samples with all tissues pooled, one row per dried
+#' tissue sample.
 #'
-#' @format A tibble with 188 rows and columns:
+#' @format A tibble with 76 rows and columns:
 #' \describe{
 #'   \item{sample_mass_mg}{Mass of the dried sample analysed (mg).}
 #'   \item{nitrogen_mass_ug}{Nitrogen measured in the sample (µg).}

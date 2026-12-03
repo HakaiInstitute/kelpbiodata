@@ -77,8 +77,8 @@
 #' Hakai Institute Macrocystis nitrogen fit
 #'
 #' A fit of `kelpbio::kb_fit_nitrogen_macro()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to nitrogen without fitting a nitrogen model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to nitrogen without fitting a nitrogen model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_nitrogen_macro", "kb_fit_nitrogen", "kb_fit")`. The data are in
@@ -93,8 +93,8 @@
 #' Hakai Institute Nereocystis nitrogen fit
 #'
 #' A fit of `kelpbio::kb_fit_nitrogen_nereo()` to Hakai Institute tissue samples
-#' in British Columbia, all months and tissues pooled, for converting dry
-#' biomass to nitrogen without fitting a nitrogen model.
+#' in British Columbia, July and August samples with all tissues pooled, for
+#' converting dry biomass to nitrogen without fitting a nitrogen model.
 #'
 #' @format An object of class
 #'   `c("kb_fit_nitrogen_nereo", "kb_fit_nitrogen", "kb_fit")`. The data are in
