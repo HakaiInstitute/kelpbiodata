@@ -64,7 +64,11 @@ cbl_only_nereo <- function(size_sample) {
 density_macro <- function() {
   density <- read_pkg(macro_pkg, "macro_density.csv") |>
     dplyr::mutate(
-      date = if (all(is.na(date))) date else dplyr::coalesce(date, min(date, na.rm = TRUE)),
+      date = if (all(is.na(date))) {
+        date
+      } else {
+        dplyr::coalesce(date, min(date, na.rm = TRUE))
+      },
       .by = c(period, site, transect, side)
     )
   stopifnot(!anyNA(density$date))

@@ -75,15 +75,27 @@ gdb <- file.path(drone_dir, "CentralCoast_SeasonalDroneKelpPolygons.gdb")
 convert_layer <- function(layer) {
   gpkg <- file.path(drone_dir, stringr::str_c(layer, ".gpkg"))
   args <- c(
-    "-f", "GPKG", "-overwrite", gpkg, gdb, layer,
-    "-nlt", "CONVERT_TO_LINEAR", "-dim", "XY"
+    "-f",
+    "GPKG",
+    "-overwrite",
+    gpkg,
+    gdb,
+    layer,
+    "-nlt",
+    "CONVERT_TO_LINEAR",
+    "-dim",
+    "XY"
   )
   status <- system2(ogr2ogr, shQuote(args))
-  if (status != 0) stop("ogr2ogr failed on layer ", layer, call. = FALSE)
+  if (status != 0) {
+    stop("ogr2ogr failed on layer ", layer, call. = FALSE)
+  }
   gpkg
 }
 
-canopy_gpkg <- convert_layer("CentralCoast_DroneKelpPolygons_Seasonal_2015_2024")
+canopy_gpkg <- convert_layer(
+  "CentralCoast_DroneKelpPolygons_Seasonal_2015_2024"
+)
 aoi_gpkg <- convert_layer("Hakai_Drone_AOIs")
 
 # Species is spelled inconsistently in the geodatabase ("Nerecystis",
@@ -138,9 +150,12 @@ canopy_drone <- canopy_drone |>
 read_canopy_2025 <- function(file) {
   date <- as.Date(stringr::str_sub(basename(file), 1, 8), format = "%Y%m%d")
   x <- sf::st_read(file, quiet = TRUE)
-  code_col <- names(x)[stringr::str_to_lower(names(x)) %in% c("value", "gridcode")][1]
+  code_col <- names(x)[
+    stringr::str_to_lower(names(x)) %in% c("value", "gridcode")
+  ][1]
   coded <- factor(
-    dplyr::case_when(x[[code_col]] == 2 ~ species_levels[1],
+    dplyr::case_when(
+      x[[code_col]] == 2 ~ species_levels[1],
       x[[code_col]] == 3 ~ species_levels[2]
     ),
     levels = species_levels
@@ -226,7 +241,11 @@ surveys <- readr::read_csv(
     month,
     tide_sheet_m = as.numeric(tide_height_m)
   ) |>
-  dplyr::filter(!stringr::str_starts(site, "HEI"), !is.na(date_drone), !is.na(month))
+  dplyr::filter(
+    !stringr::str_starts(site, "HEI"),
+    !is.na(date_drone),
+    !is.na(month)
+  )
 stopifnot(
   !anyDuplicated(surveys[c("site", "date_drone")]),
   !anyDuplicated(surveys[c("site", "year", "month")])
@@ -312,12 +331,17 @@ plot_canopy <- function(species, plots) {
 # HAK042 is a Macrocystis plot and is left out for Nereocystis.
 # "Mixed" canopy belongs to neither species.
 plot_canopy_hakai <- dplyr::bind_rows(
-  nereo = plot_canopy("Nereocystis luetkeana", dplyr::filter(plots, site != "HAK042")),
+  nereo = plot_canopy(
+    "Nereocystis luetkeana",
+    dplyr::filter(plots, site != "HAK042")
+  ),
   macro = plot_canopy("Macrocystis pyrifera", plots),
   .id = "species"
 ) |>
   dplyr::filter(plot_area_m2 > 0) |>
-  dplyr::mutate(dplyr::across(c(plot_area_m2, canopy_area_m2), \(x) round(x, 2))) |>
+  dplyr::mutate(dplyr::across(c(plot_area_m2, canopy_area_m2), \(x) {
+    round(x, 2)
+  })) |>
   dplyr::select(
     species,
     site,
@@ -344,7 +368,11 @@ readr::write_csv(plot_canopy_hakai, file.path(out_dir, "plot_canopy_hakai.csv"))
 # the footprint, as for the plot canopy.
 site_canopy <- function(species, sites) {
   plot_points <- sf::st_point_on_surface(sf::st_set_agr(plots, "constant"))
-  footprints <- sf::st_join(sf::st_set_agr(aois, "constant"), plot_points, left = FALSE) |>
+  footprints <- sf::st_join(
+    sf::st_set_agr(aois, "constant"),
+    plot_points,
+    left = FALSE
+  ) |>
     dplyr::filter(site %in% sites) |>
     dplyr::group_by(site) |>
     dplyr::summarise(.groups = "drop") |>
@@ -369,7 +397,10 @@ site_canopy_hakai <- dplyr::bind_rows(
     "Nereocystis luetkeana",
     setdiff(plots$site, c("HAK040", "HAK042"))
   ),
-  macro = site_canopy("Macrocystis pyrifera", setdiff(plots$site, c("HAK011", "HAK028"))) |>
+  macro = site_canopy(
+    "Macrocystis pyrifera",
+    setdiff(plots$site, c("HAK011", "HAK028"))
+  ) |>
     dplyr::mutate(site = dplyr::if_else(site == "HAK042", "HAK012", site)),
   .id = "species"
 ) |>
@@ -391,4 +422,7 @@ stopifnot(
   all(site_canopy_hakai$canopy_area_m2 <= site_canopy_hakai$classified_area_m2)
 )
 
-readr::write_csv(site_canopy_hakai, file.path(local_dir, "site_canopy_hakai.csv"))
+readr::write_csv(
+  site_canopy_hakai,
+  file.path(local_dir, "site_canopy_hakai.csv")
+)
