@@ -23,7 +23,10 @@ read_supplement <- function(file, ...) {
 
 write_real <- function(data, name) {
   dir.create("data-raw/real", showWarnings = FALSE)
-  readr::write_csv(data, file.path("data-raw/real", stringr::str_c(name, ".csv")))
+  readr::write_csv(
+    data,
+    file.path("data-raw/real", stringr::str_c(name, ".csv"))
+  )
 }
 
 drop_outliers <- function(data, weight, predictor) {

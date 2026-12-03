@@ -4,7 +4,10 @@
 kelpbio_commit <- function() {
   sha <- utils::packageDescription("kelpbio")$RemoteSha
   if (is.null(sha)) {
-    stop("Install kelpbio from GitHub so its commit can be recorded.", call. = FALSE)
+    stop(
+      "Install kelpbio from GitHub so its commit can be recorded.",
+      call. = FALSE
+    )
   }
   sha
 }

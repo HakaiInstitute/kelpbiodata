@@ -7,7 +7,10 @@
 
 site_key_path <- Sys.getenv("KELPBIODATA_SITE_KEY")
 if (!nzchar(site_key_path)) {
-  stop("Set KELPBIODATA_SITE_KEY to the path of the site key CSV.", call. = FALSE)
+  stop(
+    "Set KELPBIODATA_SITE_KEY to the path of the site key CSV.",
+    call. = FALSE
+  )
 }
 
 read_site_key <- function() {
@@ -33,7 +36,10 @@ site_id <- function(site) {
     }
     key <- dplyr::bind_rows(
       key,
-      tibble::tibble(site = new, site_id = stringr::str_c(prefix, stringr::str_pad(number, 3, pad = "0")))
+      tibble::tibble(
+        site = new,
+        site_id = stringr::str_c(prefix, stringr::str_pad(number, 3, pad = "0"))
+      )
     )
     readr::write_csv(key, site_key_path)
     message(length(new), " new site(s) added to the site key.")

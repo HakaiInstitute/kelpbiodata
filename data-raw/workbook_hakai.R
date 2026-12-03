@@ -52,13 +52,19 @@ load_codes <- function(name) {
 
 load_data <- function(name) {
   data <- name_sites(load_codes(name))
-  if ("year" %in% names(data)) data$year <- as.integer(data$year)
+  if ("year" %in% names(data)) {
+    data$year <- as.integer(data$year)
+  }
   data
 }
 
 name_sites <- function(data) {
-  if ("site" %in% names(data)) data$site <- site_name(data$site)
-  if ("survey_id" %in% names(data)) data$survey_id <- survey_name(data$survey_id)
+  if ("site" %in% names(data)) {
+    data$site <- site_name(data$site)
+  }
+  if ("survey_id" %in% names(data)) {
+    data$survey_id <- survey_name(data$survey_id)
+  }
   data
 }
 
@@ -104,12 +110,24 @@ nearest_dives <- function(dives, species, by) {
     dplyr::distinct(map_site = site, year = as.integer(year), date_drone)
   dives |>
     dplyr::mutate(map_site = site) |>
-    dplyr::left_join(maps, by = c("map_site", "year"), relationship = "many-to-many") |>
+    dplyr::left_join(
+      maps,
+      by = c("map_site", "year"),
+      relationship = "many-to-many"
+    ) |>
     dplyr::mutate(
-      target = dplyr::coalesce(date_drone, as.Date(stringr::str_c(year, "-07-31"))),
+      target = dplyr::coalesce(
+        date_drone,
+        as.Date(stringr::str_c(year, "-07-31"))
+      ),
       lag_days = abs(as.numeric(date_dive - target))
     ) |>
-    dplyr::slice_min(lag_days, n = 1, with_ties = FALSE, by = dplyr::all_of(by)) |>
+    dplyr::slice_min(
+      lag_days,
+      n = 1,
+      with_ties = FALSE,
+      by = dplyr::all_of(by)
+    ) |>
     dplyr::select(-map_site, -date_drone, -target, -lag_days)
 }
 

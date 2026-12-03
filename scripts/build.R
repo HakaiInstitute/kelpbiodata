@@ -21,7 +21,14 @@ if (any(c("--help", "-h") %in% args)) {
 }
 unknown <- setdiff(args, c("--check", "--site"))
 if (length(unknown)) {
-  cat("Unknown option: ", paste(unknown, collapse = " "), "\n\n", usage, "\n", sep = "")
+  cat(
+    "Unknown option: ",
+    paste(unknown, collapse = " "),
+    "\n\n",
+    usage,
+    "\n",
+    sep = ""
+  )
   quit(status = 1)
 }
 
