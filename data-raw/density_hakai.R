@@ -30,10 +30,16 @@ pair_dives <- function(species, dives) {
     dplyr::arrange(site, year)
 }
 
-# One row per Nereocystis dive (site and date).
+# One row per Nereocystis dive (site and date). In 2018 some transects were
+# surveyed twice, by side and again without a side; the pass without a side is
+# dropped so each transect is counted once.
 dives_nereo <- function() {
   read_pkg(nereo_pkg, "nereo_density.csv") |>
     dplyr::filter(year_of(date) <= max_year) |>
+    dplyr::filter(
+      !(is.na(side) & !all(is.na(side))),
+      .by = c(site, date, transect)
+    ) |>
     dplyr::summarise(
       plants = sum(stipeD, na.rm = TRUE),
       survey_area_m2 = sum(area, na.rm = TRUE),
