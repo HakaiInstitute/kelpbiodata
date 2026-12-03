@@ -2,9 +2,9 @@
 
 A fit of
 [`kelpbio::kb_fit_nitrogen_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_nitrogen_macro.html)
-to Hakai Institute tissue samples in British Columbia, all months and
-tissues pooled, for converting dry biomass to nitrogen without fitting a
-nitrogen model.
+to Hakai Institute tissue samples in British Columbia, July and August
+samples with all tissues pooled, for converting dry biomass to nitrogen
+without fitting a nitrogen model.
 
 ## Usage
 

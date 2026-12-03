@@ -2,8 +2,8 @@
 
 A fit of
 [`kelpbio::kb_fit_weight_nereo()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_weight_nereo.html)
-to plants harvested by the Hakai Institute in British Columbia after day
-of year 140, measured at the maximum sub-bulb diameter.
+to plants harvested by the Hakai Institute in British Columbia in July
+and August, measured at the maximum sub-bulb diameter.
 
 ## Usage
 

@@ -1,7 +1,7 @@
 # Hakai Institute Macrocystis weight data
 
 Frond counts and wet weights of plants harvested by the Hakai Institute
-in British Columbia, one row per plant.
+in British Columbia in July and August, one row per plant.
 
 ## Usage
 
@@ -11,7 +11,7 @@ data_weight_hakai_macro
 
 ## Format
 
-A tibble with 292 rows and columns:
+A tibble with 287 rows and columns:
 
 - fronds:
 

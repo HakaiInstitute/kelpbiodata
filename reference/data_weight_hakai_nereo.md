@@ -1,7 +1,7 @@
 # Hakai Institute Nereocystis weight data
 
 Diameters and wet weights of plants harvested by the Hakai Institute in
-British Columbia after day of year 140, measured at the maximum sub-bulb
+British Columbia in July and August, measured at the maximum sub-bulb
 diameter, one row per plant.
 
 ## Usage
@@ -12,7 +12,7 @@ data_weight_hakai_nereo
 
 ## Format
 
-A tibble with 1184 rows and columns:
+A tibble with 1164 rows and columns:
 
 - diameter_mm:
 

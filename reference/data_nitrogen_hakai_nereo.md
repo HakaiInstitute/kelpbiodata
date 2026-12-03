@@ -1,8 +1,8 @@
 # Hakai Institute Nereocystis nitrogen data
 
 Sample and nitrogen masses of Hakai Institute tissue samples in British
-Columbia, all months and tissues pooled, one row per dried tissue
-sample.
+Columbia, July and August samples with all tissues pooled, one row per
+dried tissue sample.
 
 ## Usage
 
@@ -12,7 +12,7 @@ data_nitrogen_hakai_nereo
 
 ## Format
 
-A tibble with 188 rows and columns:
+A tibble with 76 rows and columns:
 
 - sample_mass_mg:
 

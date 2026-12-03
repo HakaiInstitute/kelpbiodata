@@ -1,8 +1,8 @@
 # Hakai Institute Macrocystis carbon data
 
 Sample and carbon masses of Hakai Institute tissue samples in British
-Columbia, all months and tissues pooled, one row per dried tissue
-sample.
+Columbia, July and August samples with all tissues pooled, one row per
+dried tissue sample.
 
 ## Usage
 
@@ -12,7 +12,7 @@ data_carbon_hakai_macro
 
 ## Format
 
-A tibble with 190 rows and columns:
+A tibble with 63 rows and columns:
 
 - sample_mass_mg:
 

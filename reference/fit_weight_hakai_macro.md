@@ -2,7 +2,8 @@
 
 A fit of
 [`kelpbio::kb_fit_weight_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_weight_macro.html)
-to plants harvested by the Hakai Institute in British Columbia.
+to plants harvested by the Hakai Institute in British Columbia in July
+and August.
 
 ## Usage
 

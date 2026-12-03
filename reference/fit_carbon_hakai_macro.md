@@ -2,9 +2,9 @@
 
 A fit of
 [`kelpbio::kb_fit_carbon_macro()`](https://hakaiinstitute.github.io/kelpbio/reference/kb_fit_carbon_macro.html)
-to Hakai Institute tissue samples in British Columbia, all months and
-tissues pooled, for converting dry biomass to carbon without fitting a
-carbon model.
+to Hakai Institute tissue samples in British Columbia, July and August
+samples with all tissues pooled, for converting dry biomass to carbon
+without fitting a carbon model.
 
 ## Usage
 

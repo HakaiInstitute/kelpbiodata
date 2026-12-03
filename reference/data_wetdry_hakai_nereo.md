@@ -1,7 +1,8 @@
 # Hakai Institute Nereocystis wet/dry data
 
 Wet and dry masses of Hakai Institute tissue samples in British
-Columbia, all months and tissues pooled, one row per tissue sample.
+Columbia, July and August samples with all tissues pooled, one row per
+tissue sample.
 
 ## Usage
 
@@ -11,7 +12,7 @@ data_wetdry_hakai_nereo
 
 ## Format
 
-A tibble with 323 rows and columns:
+A tibble with 210 rows and columns:
 
 - wet_mass_g:
 
