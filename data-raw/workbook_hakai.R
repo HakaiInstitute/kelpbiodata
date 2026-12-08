@@ -132,9 +132,9 @@ nearest_dives <- function(dives, species, by) {
 
 # One density survey per site-year: the dive nearest a map of its plot, within
 # 21 days, with the plot's canopy, as for the cover calibration in data/; else
-# the nearest_dives() one, without canopy columns. Unlike data/, site-years
-# sized only by cumulative blade length are kept: their plants' sizes and
-# weights come from the size and weight models.
+# the peak-season dive nearest_dives() picks, without canopy columns. Unlike
+# data/, site-years sized only by cumulative blade length are kept: their
+# plants' sizes and weights come from the size and weight models.
 in_situ_nereo <- function() {
   dives <- dives_nereo()
   calibration <- pair_dives("nereo", dives) |>
@@ -150,6 +150,7 @@ in_situ_nereo <- function() {
     )
   others <- dives |>
     dplyr::anti_join(calibration, by = c("site", "year")) |>
+    dplyr::filter(month_of(date_dive) %in% peak_months) |>
     nearest_dives("nereo", by = c("site", "year")) |>
     dplyr::transmute(
       survey_id = stringr::str_c(site, year, sep = " "),
@@ -177,6 +178,7 @@ in_situ_macro <- function() {
   transects <- transects_macro(density)
   others <- dives_macro(transects) |>
     dplyr::anti_join(calibration_plots, by = c("site", "year")) |>
+    dplyr::filter(month_of(date_dive) %in% peak_months) |>
     dplyr::mutate(plot = site, site = site_macro(plot)) |>
     nearest_dives("macro", by = c("plot", "year")) |>
     dplyr::mutate(survey_id = stringr::str_c(plot, year, sep = " "))
