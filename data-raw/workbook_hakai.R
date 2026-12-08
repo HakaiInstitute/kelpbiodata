@@ -37,12 +37,6 @@ site_name <- function(code) {
   name
 }
 
-# Survey ids are "<code> <year>".
-survey_name <- function(id) {
-  code <- stringr::str_extract(id, "^\\S+")
-  stringr::str_c(site_name(code), stringr::str_remove(id, "^\\S+"))
-}
-
 load_codes <- function(name) {
   env <- new.env()
   load(file.path("data", stringr::str_c(name, ".rda")), envir = env)
@@ -62,8 +56,13 @@ name_sites <- function(data) {
   if ("site" %in% names(data)) {
     data$site <- site_name(data$site)
   }
+  # Survey ids are "<code> <year>".
   if ("survey_id" %in% names(data)) {
-    data$survey_id <- survey_name(data$survey_id)
+    code <- stringr::str_extract(data$survey_id, "^\\S+")
+    data$survey_id <- stringr::str_c(
+      site_name(code),
+      stringr::str_remove(data$survey_id, "^\\S+")
+    )
   }
   data
 }

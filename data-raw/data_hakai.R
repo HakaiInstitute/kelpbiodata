@@ -1,25 +1,12 @@
-# Builds the Hakai datasets in data/ and their CSVs in data-raw/real/ (diff
-# these to see what a source update changed; refit any fit whose CSV changed).
+# Refit any fit whose CSV in data-raw/real/ changed.
 #
 # To add a year of data: bump the release tags and max_year in
-# data-raw/hakai_pkg.R, rerun
-# data-raw/supplement_hakai.R for the new canopy and isotopes, then run
+# data-raw/hakai_pkg.R, rerun data-raw/supplement_hakai.R, then run
 #   KELPBIODATA_SITE_KEY=<csv> Rscript data-raw/data_hakai.R
-#
-# Sites are written as IDs from the private site key (see data-raw/site_key.R).
 
 source("data-raw/site_key.R")
 source("data-raw/hakai_pkg.R")
 source("data-raw/density_hakai.R")
-
-read_supplement <- function(file, ...) {
-  readr::read_csv(
-    file.path("data-raw/supplement", file),
-    show_col_types = FALSE,
-    progress = FALSE,
-    ...
-  )
-}
 
 write_real <- function(data, name) {
   dir.create("data-raw/real", showWarnings = FALSE)
@@ -151,8 +138,11 @@ wetdry_hakai_macro <- wetdry_hakai |>
 
 # Carbon and nitrogen ----------------------------------------------------------
 
-# Sample mass in mg, element mass in ug; implausible fractions are dropped.
-isotopes_hakai <- read_supplement("isotopes_hakai.csv")
+isotopes_hakai <- readr::read_csv(
+  "data-raw/supplement/isotopes_hakai.csv",
+  show_col_types = FALSE,
+  progress = FALSE
+)
 
 carbon_hakai <- function(taxon) {
   isotopes_hakai |>
@@ -185,8 +175,7 @@ nitrogen_hakai_macro <- nitrogen_hakai("MACP")
 
 # Weights are by whole frond before 2019 and by section from 2019. Rows noted
 # "extra biomass for plant" add to the plant; "for the entire site" belong to
-# no plant. 2014 plants were harvested at the surface only. As for Nereocystis,
-# the outlier screen uses all dates.
+# no plant. 2014 plants were harvested at the surface only.
 harvest_macro <- read_pkg(macro_pkg, "macro_harvest.csv") |>
   dplyr::filter(year_of(date) != 2014) |>
   dplyr::mutate(
@@ -256,8 +245,6 @@ density_macro <- density_macro()
 transects_macro <- transects_macro(density_macro)
 dives_macro <- dives_macro(transects_macro)
 
-# Plots HAK011 and HAK042 are one site (site_macro()), with two surveys a
-# year, each identified by its plot.
 survey_hakai_macro <- pair_dives("macro", dives_macro) |>
   dplyr::transmute(
     survey_id = stringr::str_c(site, year, sep = " "),

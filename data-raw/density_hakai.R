@@ -1,9 +1,5 @@
-# The density dives of the Hakai Institute packages and the Macrocystis size
-# census built from them; sourced, after data-raw/hakai_pkg.R and
-# data-raw/site_key.R, by data-raw/data_hakai.R and data-raw/workbook_hakai.R.
+# Needs data-raw/hakai_pkg.R and data-raw/site_key.R sourced first.
 
-# Pairs each peak-season canopy map (flight date) with the nearest in situ
-# survey of its site and year within 21 days.
 pair_dives <- function(species, dives) {
   readr::read_csv(
     "data-raw/supplement/plot_canopy_hakai.csv",
@@ -30,9 +26,8 @@ pair_dives <- function(species, dives) {
     dplyr::arrange(site, year)
 }
 
-# One row per Nereocystis dive (site and date). In 2018 some transects were
-# surveyed twice, by side and again without a side; the pass without a side is
-# dropped so each transect is counted once.
+# In 2018 some transects were surveyed twice, by side and again without a
+# side; the pass without a side is dropped.
 dives_nereo <- function() {
   read_pkg(nereo_pkg, "nereo_density.csv") |>
     dplyr::filter(year_of(date) <= max_year) |>
@@ -55,8 +50,7 @@ dives_nereo <- function() {
     dplyr::arrange(site, year, date_dive)
 }
 
-# Site-years sized only by cumulative blade length, which kelpbio cannot use;
-# their surveys are dropped. `size_sample` has the site-years with diameters.
+# Site-years sized only by cumulative blade length, which kelpbio cannot use.
 cbl_only_nereo <- function(size_sample) {
   read_pkg(nereo_pkg, "nereo_metrics.csv") |>
     dplyr::mutate(date = as.Date(date1)) |>
@@ -65,8 +59,7 @@ cbl_only_nereo <- function(size_sample) {
     dplyr::anti_join(size_sample, by = c("site", "year"))
 }
 
-# Macrocystis density rows. Fractional transects are 2018 extra lines, dropped
-# on Hakai's instruction.
+# Fractional transects are 2018 extra lines, dropped on Hakai's instruction.
 density_macro <- function() {
   density <- read_pkg(macro_pkg, "macro_density.csv") |>
     dplyr::mutate(
@@ -87,8 +80,7 @@ density_macro <- function() {
     dplyr::mutate(site = site_id(site))
 }
 
-# Plants and area of each transect. Edge plants (C_P_T "P") count half;
-# transects are 2 m wide.
+# Edge plants (C_P_T "P") count half; transects are 2 m wide.
 transects_macro <- function(density) {
   density |>
     dplyr::mutate(
@@ -105,7 +97,6 @@ transects_macro <- function(density) {
     )
 }
 
-# One row per Macrocystis dive (plot and date).
 dives_macro <- function(transects) {
   transects |>
     dplyr::summarise(
@@ -131,9 +122,8 @@ site_macro <- function(plot) {
   dplyr::if_else(plot %in% c("HAK011", "HAK042"), "HAK012", plot)
 }
 
-# The size census of `surveys` (survey_id, plot, date_dive, plants, lines):
-# each counted plant with its fronds. It must match each survey's count, up to
-# per-transect rounding.
+# The census must match each survey's plant count, up to the rounding of each
+# transect's half-counted edge plants.
 census_macro <- function(density, transects, surveys) {
   census <- density |>
     dplyr::filter(!is.na(fronds_1m), fronds_1m >= 1) |>
