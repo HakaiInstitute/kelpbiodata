@@ -22,28 +22,12 @@ load("data/fit_weight_hakai_macro.rda")
 load("data/data_in_situ_hakai_macro.rda")
 load("data/data_size_census_hakai_macro.rda")
 
-# Sites or years new to a reference fit take sampled effects, except HAK012:
-# its two plots share one canopy map, and its plants are weighed with the effect
-# of the harvests from one of them, HAK042.
-predict_biomass <- function(survey, ...) {
-  kelpbio::kb_predict_biomass_in_situ(
-    fit_weight_hakai_macro,
-    dplyr::semi_join(data_size_census_hakai_macro, survey, by = "survey_id"),
-    survey,
-    ...,
-    progress = "none"
-  )
-}
-
-shared <- data_in_situ_hakai_macro$site == "HAK012"
-
 set.seed(42)
-biomass <- rbind(
-  predict_biomass(data_in_situ_hakai_macro[!shared, ]),
-  predict_biomass(
-    data_in_situ_hakai_macro[shared, ],
-    representative_site = list(weight = "HAK042")
-  )
+biomass <- kelpbio::kb_predict_biomass_in_situ(
+  fit_weight_hakai_macro,
+  data_size_census_hakai_macro,
+  data_in_situ_hakai_macro,
+  progress = "none"
 )
 
 fit_cover_calibration_hakai_macro <- kelpbio::kb_fit_cover_calibration_macro(

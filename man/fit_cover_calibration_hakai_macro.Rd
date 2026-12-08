@@ -18,9 +18,7 @@ situ surveys in British Columbia, each paired with a drone flight, for
 predicting canopy biomass with \code{kelpbio::kb_predict_biomass_canopy()} without
 fitting a calibration. Each survey's wet biomass per m² is predicted by
 \code{kelpbio::kb_predict_biomass_in_situ()} from \link{fit_weight_hakai_macro} and
-every plant counted on its transects with at least one frond at 1 m; the
-plants of site \code{"HAK012"} take the weight effect of \code{"HAK042"}, one of its
-two plots.
+every plant counted on its transects with at least one frond at 1 m.
 }
 \section{Attribution}{
 
