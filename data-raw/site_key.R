@@ -1,9 +1,8 @@
 # Site names are replaced by IDs from a private key (KELPBIODATA_SITE_KEY, a CSV
 # with columns site and site_id), so no names are published: HEI001, ... for
-# the Heiltsuk sites (named *_HIRMD) and HAK001, ... for the rest. The key also
-# maps each spelling of a site in the source files to its ID. A name new to the
-# key is given the next free ID and added to it, with a message: if it is a new
-# spelling of a known site, give it that site's ID in the key and rerun.
+# the Heiltsuk sites (named *_HIRMD) and HAK001, ... for the rest. A name new to
+# the key is added with the next free ID; if it is a new spelling of a known
+# site, give it that site's ID in the key and rerun.
 
 site_key_path <- Sys.getenv("KELPBIODATA_SITE_KEY")
 if (!nzchar(site_key_path)) {

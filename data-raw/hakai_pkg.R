@@ -1,8 +1,3 @@
-# The Hakai Institute data packages kelpbiodata is built from, and the helpers
-# that read them; sourced by data-raw/data_hakai.R and data-raw/workbook_hakai.R.
-#
-# To add a year of data: bump the release tags below and max_year.
-
 nereo_pkg <- list(
   repo = "Nereocystis_kelp_canopy_productivity",
   tag = "v1.3.0"
@@ -43,6 +38,8 @@ read_pkg <- function(pkg, file, ...) {
 year_of <- function(date) as.integer(format(date, "%Y"))
 month_of <- function(date) as.integer(format(date, "%m"))
 
-# The peak-season months of the in situ surveys and canopy maps. No model has a
-# month effect, so every dataset and canopy map is limited to these months.
+# A dive's survey id "<site or plot> <date>" as "<site or plot> <year>".
+year_id <- function(id) stringr::str_remove(id, "-\\d{2}-\\d{2}$")
+
+# No model has a month effect, so all data are limited to the peak season.
 peak_months <- 7:8
