@@ -127,12 +127,15 @@ peak_dives <- function(dives, species, by) {
     dplyr::select(-date_drone, -target, -lag_days)
 }
 
-# The sheets of a workbook of `surveys` (survey ids by date if `by_date`) and
-# their size data (`size`). Its canopy maps are those at the species'
-# monitoring sites: the sites of its calibration surveys.
+# The sheets of a workbook of `surveys` and their size data (`size`). If
+# `by_date`, survey ids keep the dive date, which is also a date column (the app
+# ignores it). Its canopy maps are those at the species' monitoring sites: the
+# sites of its calibration surveys.
 workbook <- function(species, surveys, size, by_date = FALSE) {
   stopifnot(!anyDuplicated(surveys$survey_id))
-  if (!by_date) {
+  if (by_date) {
+    surveys$date <- surveys$date_dive
+  } else {
     surveys$survey_id <- year_id(surveys$survey_id)
   }
   surveys <- surveys |>
