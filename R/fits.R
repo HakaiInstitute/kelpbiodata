@@ -38,7 +38,9 @@
 #' predicting canopy biomass with `kelpbio::kb_predict_biomass_canopy()` without
 #' fitting a calibration. Each survey's wet biomass per m² is predicted by
 #' `kelpbio::kb_predict_biomass_in_situ()` from [fit_weight_hakai_macro] and
-#' every plant counted on its transects with at least one frond at 1 m.
+#' every plant counted on its transects with at least one frond at 1 m; the
+#' plants of site `"HAK012"` take the weight effect of `"HAK042"`, one of its
+#' two plots.
 #'
 #' @format An object of class
 #'   `c("kb_fit_cover_calibration_macro", "kb_fit_cover_calibration", "kb_fit")`.

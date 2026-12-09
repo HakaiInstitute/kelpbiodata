@@ -178,8 +178,7 @@
 #' Hakai Institute Macrocystis weight data
 #'
 #' Frond counts and wet weights of plants harvested by the Hakai Institute in
-#' British Columbia in July and August, one row per plant. The harvests at site
-#' `"HAK012"` are from one of its two plots (see [data_in_situ_hakai_macro]).
+#' British Columbia in July and August, one row per plant.
 #'
 #' @format A tibble with 287 rows and columns:
 #' \describe{

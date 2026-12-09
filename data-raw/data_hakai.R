@@ -218,8 +218,7 @@ weight_hakai_macro <- plant_fronds_macro |>
   dplyr::transmute(
     fronds = as.integer(fronds),
     weight_kg = round(weight, 3),
-    # Harvests at plot HAK042 belong to its site HAK012, as its surveys do.
-    site = site_macro(site_id(site)),
+    site = site_id(site),
     year = year_of(date)
   )
 

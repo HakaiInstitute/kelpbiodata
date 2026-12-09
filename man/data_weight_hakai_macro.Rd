@@ -22,8 +22,7 @@ data_weight_hakai_macro
 }
 \description{
 Frond counts and wet weights of plants harvested by the Hakai Institute in
-British Columbia in July and August, one row per plant. The harvests at site
-\code{"HAK012"} are from one of its two plots (see \link{data_in_situ_hakai_macro}).
+British Columbia in July and August, one row per plant.
 }
 \section{Attribution}{
 
