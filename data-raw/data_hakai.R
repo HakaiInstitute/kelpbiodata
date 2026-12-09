@@ -1,4 +1,5 @@
-# Refit any fit whose CSV in data-raw/real/ changed.
+# Refit any fit whose CSV in data-raw/real/ changed. The dives_*.csv files are
+# the every-dive tables the workbooks are built from.
 #
 # To add a year of data: bump the release tags and max_year in
 # data-raw/hakai_pkg.R, rerun data-raw/supplement_hakai.R, then run
@@ -6,15 +7,6 @@
 
 source("data-raw/site_key.R")
 source("data-raw/hakai_pkg.R")
-source("data-raw/density_hakai.R")
-
-write_real <- function(data, name) {
-  dir.create("data-raw/real", showWarnings = FALSE)
-  readr::write_csv(
-    data,
-    file.path("data-raw/real", stringr::str_c(name, ".csv"))
-  )
-}
 
 drop_outliers <- function(data, weight, predictor) {
   fit <- stats::lm(
@@ -33,12 +25,7 @@ drop_outliers <- function(data, weight, predictor) {
 weight_hakai_nereo <- read_pkg(nereo_pkg, "nereo_harvest.csv") |>
   dplyr::filter(year_of(date) <= max_year) |>
   dplyr::mutate(weight = stipeW + bladeW) |>
-  dplyr::filter(
-    !is.na(Sbulb_max),
-    Sbulb_max > 0,
-    !is.na(weight),
-    weight > 0
-  ) |>
+  dplyr::filter(Sbulb_max > 0, weight > 0) |>
   drop_outliers("weight", "Sbulb_max") |>
   dplyr::filter(month_of(date) %in% peak_months) |>
   dplyr::transmute(
@@ -53,7 +40,6 @@ weight_hakai_nereo <- read_pkg(nereo_pkg, "nereo_harvest.csv") |>
 # Diameters <= 1 mm are placeholders.
 size_only_nereo <- read_pkg(nereo_pkg, "nereo_size.csv")
 size_tagged_nereo <- read_pkg(nereo_pkg, "metrics_long.csv") |>
-  dplyr::filter(!is.na(Sbulb_max)) |>
   dplyr::select(dplyr::any_of(names(size_only_nereo)))
 
 size_sample_hakai_nereo <- dplyr::bind_rows(
@@ -63,7 +49,6 @@ size_sample_hakai_nereo <- dplyr::bind_rows(
   dplyr::mutate(date = as.Date(date)) |>
   dplyr::filter(
     year_of(date) <= max_year,
-    !is.na(Sbulb_max),
     Sbulb_max > 1,
     month_of(date) %in% peak_months
   ) |>
@@ -73,7 +58,12 @@ size_sample_hakai_nereo <- dplyr::bind_rows(
     year = year_of(date)
   )
 
-cbl_only_nereo <- cbl_only_nereo(size_sample_hakai_nereo)
+# Site-years sized only by cumulative blade length, which kelpbio cannot use.
+cbl_only_nereo <- read_pkg(nereo_pkg, "nereo_metrics.csv") |>
+  dplyr::mutate(date = as.Date(date1)) |>
+  dplyr::filter(year_of(date) <= max_year, bladeL1 > 0) |>
+  dplyr::distinct(site = site_id(site), year = year_of(date)) |>
+  dplyr::anti_join(size_sample_hakai_nereo, by = c("site", "year"))
 
 # Wet/dry ----------------------------------------------------------------------
 
@@ -98,11 +88,11 @@ wetdry_hakai <- read_pkg(
     ),
     wet_mass = as.numeric(tray_wet) - tray,
     dry_mass = tray_dry - tray,
-    dry_ratio = dry_mass / wet_mass
+    dry_ratio = dry_mass / wet_mass,
+    wet_mass_g = round(wet_mass / 1000, 4),
+    dry_mass_g = round(dry_mass / 1000, 4)
   ) |>
   dplyr::filter(
-    !is.na(wet_mass),
-    !is.na(dry_mass),
     month_of(date) %in% peak_months,
     wet_mass > 0,
     dry_mass > 0,
@@ -114,17 +104,9 @@ wetdry_hakai <- read_pkg(
     dry_ratio < 0.5
   )
 
-reshape_wetdry <- function(data) {
-  dplyr::transmute(
-    data,
-    wet_mass_g = round(wet_mass / 1000, 4),
-    dry_mass_g = round(dry_mass / 1000, 4)
-  )
-}
-
 wetdry_hakai_nereo <- wetdry_hakai |>
   dplyr::filter(species == "nereo") |>
-  reshape_wetdry()
+  dplyr::select(wet_mass_g, dry_mass_g)
 
 # Two 2016 batches with a suspected wet-weighing failure.
 wetdry_hakai_macro <- wetdry_hakai |>
@@ -134,7 +116,7 @@ wetdry_hakai_macro <- wetdry_hakai |>
     !(site == "HAK036" & date == as.Date("2016-08-12")),
     !(site == "HAK040" & date == as.Date("2016-08-11"))
   ) |>
-  reshape_wetdry()
+  dplyr::select(wet_mass_g, dry_mass_g)
 
 # Carbon and nitrogen ----------------------------------------------------------
 
@@ -144,32 +126,39 @@ isotopes_hakai <- readr::read_csv(
   progress = FALSE
 )
 
-carbon_hakai <- function(taxon) {
+# Samples with an implausible mass fraction (between `lower` and `upper`) of
+# the element are dropped.
+element_hakai <- function(taxon, element, amount, lower, upper) {
   isotopes_hakai |>
+    dplyr::mutate(fraction = .data[[amount]] / (weight * 1000)) |>
     dplyr::filter(
       taxon_code == taxon,
       month_of(date_collected) %in% peak_months,
-      amount_C / (weight * 1000) > 0.10,
-      amount_C / (weight * 1000) < 0.50
+      fraction > lower,
+      fraction < upper
     ) |>
-    dplyr::transmute(sample_mass_mg = weight, carbon_mass_ug = amount_C)
+    dplyr::transmute(
+      sample_mass_mg = weight,
+      "{element}_mass_ug" := .data[[amount]]
+    )
 }
 
-nitrogen_hakai <- function(taxon) {
-  isotopes_hakai |>
-    dplyr::filter(
-      taxon_code == taxon,
-      month_of(date_collected) %in% peak_months,
-      amount_N / (weight * 1000) > 0.002,
-      amount_N / (weight * 1000) < 0.05
-    ) |>
-    dplyr::transmute(sample_mass_mg = weight, nitrogen_mass_ug = amount_N)
-}
-
-carbon_hakai_nereo <- carbon_hakai("NERL")
-carbon_hakai_macro <- carbon_hakai("MACP")
-nitrogen_hakai_nereo <- nitrogen_hakai("NERL")
-nitrogen_hakai_macro <- nitrogen_hakai("MACP")
+carbon_hakai_nereo <- element_hakai("NERL", "carbon", "amount_C", 0.10, 0.50)
+carbon_hakai_macro <- element_hakai("MACP", "carbon", "amount_C", 0.10, 0.50)
+nitrogen_hakai_nereo <- element_hakai(
+  "NERL",
+  "nitrogen",
+  "amount_N",
+  0.002,
+  0.05
+)
+nitrogen_hakai_macro <- element_hakai(
+  "MACP",
+  "nitrogen",
+  "amount_N",
+  0.002,
+  0.05
+)
 
 # Macrocystis weight -----------------------------------------------------------
 
@@ -224,100 +213,183 @@ weight_hakai_macro <- plant_fronds_macro |>
 
 # In situ surveys --------------------------------------------------------------
 
-dives_nereo <- dives_nereo()
+# Each peak-season plot canopy map is paired with the nearest dive of its plot
+# and year, of any month, within 21 days; the dive takes the map's canopy.
+# Calibration dives must be in the peak season, as all other data are.
+plot_maps <- readr::read_csv(
+  "data-raw/supplement/plot_canopy_hakai.csv",
+  show_col_types = FALSE,
+  progress = FALSE
+) |>
+  dplyr::filter(month_of(date_drone) %in% peak_months) |>
+  dplyr::mutate(year = as.integer(year))
+stopifnot(!anyDuplicated(plot_maps[c("species", "site", "year")]))
 
-survey_hakai_nereo <- pair_dives("nereo", dives_nereo) |>
-  dplyr::anti_join(cbl_only_nereo, by = c("site", "year")) |>
-  dplyr::transmute(
-    survey_id = stringr::str_c(site, year, sep = " "),
+pair_maps <- function(dives, species) {
+  paired <- dives |>
+    dplyr::inner_join(
+      dplyr::filter(plot_maps, species == .env$species),
+      by = c("site", "year")
+    ) |>
+    dplyr::mutate(lag_days = abs(as.numeric(date_dive - date_drone))) |>
+    dplyr::slice_min(lag_days, n = 1, with_ties = FALSE, by = c(site, year)) |>
+    dplyr::filter(lag_days <= 21)
+  stopifnot(all(month_of(paired$date_dive) %in% peak_months))
+  paired <- dplyr::select(
+    paired,
     site,
-    year,
-    survey_area_m2,
-    plants = as.integer(plants),
+    date_dive,
     plot_area_m2,
     canopy_area_m2,
     canopy_tide_height_m = tide_height_m
   )
-stopifnot(!anyDuplicated(survey_hakai_nereo$survey_id))
+  dplyr::left_join(dives, paired, by = c("site", "date_dive"))
+}
 
-density_macro <- density_macro()
-transects_macro <- transects_macro(density_macro)
-dives_macro <- dives_macro(transects_macro)
-
-survey_hakai_macro <- pair_dives("macro", dives_macro) |>
+# Every dive of any month, written for the workbooks (data-raw/workbook_hakai.R),
+# with survey ids "<site or plot> <date>". In 2018 some Nereocystis transects
+# were surveyed twice, by side and again without a side; the pass without a
+# side is dropped.
+dives_hakai_nereo <- read_pkg(nereo_pkg, "nereo_density.csv") |>
+  dplyr::filter(year_of(date) <= max_year) |>
+  dplyr::filter(
+    !(is.na(side) & !all(is.na(side))),
+    .by = c(site, date, transect)
+  ) |>
+  dplyr::summarise(
+    survey_area_m2 = sum(area, na.rm = TRUE),
+    plants = as.integer(sum(stipeD, na.rm = TRUE)),
+    .by = c(site, date)
+  ) |>
   dplyr::transmute(
-    survey_id = stringr::str_c(site, year, sep = " "),
-    plot = site,
-    site = site_macro(site),
-    year,
+    site = site_id(site),
+    year = year_of(date),
+    date_dive = date,
     survey_area_m2,
-    plot_area_m2,
-    canopy_area_m2,
-    canopy_tide_height_m = tide_height_m,
-    date_dive,
-    plants,
-    lines
+    plants
+  ) |>
+  dplyr::arrange(site, date_dive) |>
+  pair_maps("nereo") |>
+  dplyr::mutate(
+    survey_id = stringr::str_c(site, date_dive, sep = " "),
+    .before = 1
   )
-stopifnot(!anyDuplicated(survey_hakai_macro$survey_id))
 
-size_census_hakai_macro <- census_macro(
-  density_macro,
-  transects_macro,
-  survey_hakai_macro
-)
+# Fractional transects are 2018 extra lines, dropped on Hakai's instruction.
+density_macro <- read_pkg(macro_pkg, "macro_density.csv") |>
+  dplyr::mutate(
+    date = if (all(is.na(date))) {
+      date
+    } else {
+      dplyr::coalesce(date, min(date, na.rm = TRUE))
+    },
+    .by = c(period, site, transect, side)
+  )
+stopifnot(!anyNA(density_macro$date))
+density_macro <- density_macro |>
+  dplyr::filter(
+    year_of(date) <= max_year,
+    transect %% 1 == 0,
+    !is.na(transect_length)
+  ) |>
+  dplyr::mutate(site = site_id(site))
 
-survey_hakai_macro <- dplyr::select(
-  survey_hakai_macro,
-  -plot,
-  -date_dive,
-  -plants,
-  -lines
-)
+# Transects are 2 m wide. Plots HAK011 and HAK042 share one canopy map, so they
+# are one site, HAK012, with two surveys a year, each identified by its plot.
+dives_hakai_macro <- density_macro |>
+  dplyr::summarise(
+    area = dplyr::first(transect_length) * 2,
+    .by = c(site, date, transect)
+  ) |>
+  dplyr::summarise(survey_area_m2 = sum(area), .by = c(site, date)) |>
+  dplyr::transmute(
+    site,
+    year = year_of(date),
+    date_dive = date,
+    survey_area_m2
+  ) |>
+  dplyr::arrange(site, date_dive) |>
+  pair_maps("macro") |>
+  dplyr::mutate(
+    survey_id = stringr::str_c(site, date_dive, sep = " "),
+    .before = 1
+  ) |>
+  dplyr::mutate(
+    plot = site,
+    site = dplyr::if_else(plot %in% c("HAK011", "HAK042"), "HAK012", plot)
+  )
+
+# Each counted plant with its fronds reaching 1 m; `partial` marks edge plants
+# (C_P_T "P").
+census_hakai_macro <- density_macro |>
+  dplyr::filter(fronds_1m >= 1) |>
+  dplyr::transmute(
+    survey_id = stringr::str_c(site, date, sep = " "),
+    fronds = as.integer(fronds_1m),
+    partial = C_P_T %in% "P"
+  )
+
+# The cover calibration surveys: the peak-season dives with a map, one per site
+# or plot and year, with survey ids "<site or plot> <year>" (year_id()).
+calibration_dives <- function(dives) {
+  dplyr::filter(
+    dives,
+    month_of(date_dive) %in% peak_months,
+    !is.na(canopy_area_m2)
+  )
+}
+
+survey_hakai_nereo <- calibration_dives(dives_hakai_nereo) |>
+  dplyr::anti_join(cbl_only_nereo, by = c("site", "year")) |>
+  dplyr::mutate(survey_id = year_id(survey_id)) |>
+  dplyr::select(-date_dive)
+
+calibration_macro <- calibration_dives(dives_hakai_macro)
+survey_hakai_macro <- calibration_macro |>
+  dplyr::arrange(plot, year) |>
+  dplyr::mutate(survey_id = year_id(survey_id)) |>
+  dplyr::select(-date_dive, -plot)
+size_census_hakai_macro <- census_hakai_macro |>
+  dplyr::filter(survey_id %in% calibration_macro$survey_id) |>
+  dplyr::mutate(survey_id = year_id(survey_id))
 
 # Export -----------------------------------------------------------------------
 
-as_reference <- function(data) {
+datasets <- list(
+  weight_hakai_nereo = weight_hakai_nereo,
+  weight_hakai_macro = weight_hakai_macro,
+  size_sample_hakai_nereo = size_sample_hakai_nereo,
+  size_census_hakai_macro = size_census_hakai_macro,
+  in_situ_hakai_nereo = survey_hakai_nereo,
+  in_situ_hakai_macro = survey_hakai_macro,
+  wetdry_hakai_nereo = wetdry_hakai_nereo,
+  wetdry_hakai_macro = wetdry_hakai_macro,
+  carbon_hakai_nereo = carbon_hakai_nereo,
+  carbon_hakai_macro = carbon_hakai_macro,
+  nitrogen_hakai_nereo = nitrogen_hakai_nereo,
+  nitrogen_hakai_macro = nitrogen_hakai_macro
+)
+datasets <- lapply(datasets, function(data) {
   dplyr::mutate(data, dplyr::across(dplyr::any_of(c("site", "year")), factor))
+})
+real <- c(
+  datasets,
+  list(
+    dives_hakai_nereo = dives_hakai_nereo,
+    dives_hakai_macro = dives_hakai_macro,
+    dives_census_hakai_macro = census_hakai_macro
+  )
+)
+for (name in names(real)) {
+  readr::write_csv(
+    real[[name]],
+    file.path("data-raw/real", stringr::str_c(name, ".csv"))
+  )
 }
 
-data_weight_hakai_nereo <- as_reference(weight_hakai_nereo)
-data_weight_hakai_macro <- as_reference(weight_hakai_macro)
-data_size_sample_hakai_nereo <- as_reference(size_sample_hakai_nereo)
-data_size_census_hakai_macro <- size_census_hakai_macro
-data_in_situ_hakai_nereo <- as_reference(survey_hakai_nereo)
-data_in_situ_hakai_macro <- as_reference(survey_hakai_macro)
-data_wetdry_hakai_nereo <- wetdry_hakai_nereo
-data_wetdry_hakai_macro <- wetdry_hakai_macro
-data_carbon_hakai_nereo <- carbon_hakai_nereo
-data_carbon_hakai_macro <- carbon_hakai_macro
-data_nitrogen_hakai_nereo <- nitrogen_hakai_nereo
-data_nitrogen_hakai_macro <- nitrogen_hakai_macro
-
-write_real(data_weight_hakai_nereo, "weight_hakai_nereo")
-write_real(data_weight_hakai_macro, "weight_hakai_macro")
-write_real(data_size_sample_hakai_nereo, "size_sample_hakai_nereo")
-write_real(data_size_census_hakai_macro, "size_census_hakai_macro")
-write_real(data_in_situ_hakai_nereo, "in_situ_hakai_nereo")
-write_real(data_in_situ_hakai_macro, "in_situ_hakai_macro")
-write_real(data_wetdry_hakai_nereo, "wetdry_hakai_nereo")
-write_real(data_wetdry_hakai_macro, "wetdry_hakai_macro")
-write_real(data_carbon_hakai_nereo, "carbon_hakai_nereo")
-write_real(data_carbon_hakai_macro, "carbon_hakai_macro")
-write_real(data_nitrogen_hakai_nereo, "nitrogen_hakai_nereo")
-write_real(data_nitrogen_hakai_macro, "nitrogen_hakai_macro")
-
-usethis::use_data(
-  data_weight_hakai_nereo,
-  data_weight_hakai_macro,
-  data_size_sample_hakai_nereo,
-  data_size_census_hakai_macro,
-  data_in_situ_hakai_nereo,
-  data_in_situ_hakai_macro,
-  data_wetdry_hakai_nereo,
-  data_wetdry_hakai_macro,
-  data_carbon_hakai_nereo,
-  data_carbon_hakai_macro,
-  data_nitrogen_hakai_nereo,
-  data_nitrogen_hakai_macro,
-  overwrite = TRUE
+names(datasets) <- stringr::str_c("data_", names(datasets))
+list2env(datasets, environment())
+do.call(
+  usethis::use_data,
+  c(lapply(names(datasets), as.name), overwrite = TRUE)
 )

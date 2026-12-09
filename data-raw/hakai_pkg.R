@@ -38,5 +38,8 @@ read_pkg <- function(pkg, file, ...) {
 year_of <- function(date) as.integer(format(date, "%Y"))
 month_of <- function(date) as.integer(format(date, "%m"))
 
+# A dive's survey id "<site or plot> <date>" as "<site or plot> <year>".
+year_id <- function(id) stringr::str_remove(id, "-\\d{2}-\\d{2}$")
+
 # No model has a month effect, so all data are limited to the peak season.
 peak_months <- 7:8
