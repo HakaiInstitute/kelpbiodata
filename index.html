@@ -65,8 +65,14 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install from GitHub:</p>
+<p>Install from the Hakai R-universe:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">"kelpbiodata"</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://hakaiinstitute.r-universe.dev"</span>, <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Or install from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"HakaiInstitute/kelpbiodata"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -74,7 +80,7 @@
 <h2 id="adding-new-data-to-a-reference-dataset">Adding new data to a reference dataset<a class="anchor" aria-label="anchor" href="#adding-new-data-to-a-reference-dataset"></a>
 </h2>
 <p>The data behind each reference fit are exported as <code>data_&lt;sheet&gt;_&lt;source&gt;_&lt;species&gt;</code>, with the columns and column types of kelpbio’s simulated datasets, so new data can be appended with <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">dplyr::bind_rows()</a></code> and the combined data fitted with the kelpbio function for that model. <code>site</code> and <code>year</code> are factors, and bind to factor or character columns.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">new</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  diameter_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">31</span>, <span class="fl">44</span>, <span class="fl">27</span><span class="op">)</span>,</span>
 <span>  weight_kg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.2</span>, <span class="fl">3.1</span>, <span class="fl">0.8</span><span class="op">)</span>,</span>
@@ -94,13 +100,13 @@
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>If you use kelpbiodata in your work, please cite it and the Hakai Institute data packages its datasets are built from. Use <code><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation()</a></code> to get formatted citations and BibTeX entries:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"kelpbiodata"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; To cite kelpbiodata in publications, cite the package and the data</span></span>
 <span><span class="co">#&gt; packages its datasets are built from:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Dalgarno S (2026). _kelpbiodata: Kelp Biomass Data and Reference</span></span>
-<span><span class="co">#&gt;   Model Fits for 'kelpbio'_. R package version 0.0.0.9000,</span></span>
+<span><span class="co">#&gt;   Model Fits for 'kelpbio'_. R package version 0.2.0,</span></span>
 <span><span class="co">#&gt;   &lt;https://github.com/HakaiInstitute/kelpbiodata&gt;.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Pontier O, Burt J, Okamoto D, Hessing-Lewis M (2026). "Nereocystis</span></span>
@@ -174,6 +180,8 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://github.com/HakaiInstitute/kelpbiodata/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/HakaiInstitute/kelpbiodata/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://hakaiinstitute.r-universe.dev/kelpbiodata" class="external-link"><img src="https://hakaiinstitute.r-universe.dev/kelpbiodata/badges/version" alt="R-universe version"></a></li>
+<li><a href="https://hakaiinstitute.r-universe.dev/kelpbiodata" class="external-link"><img src="https://hakaiinstitute.r-universe.dev/kelpbiodata/badges/checks" alt="R-universe status"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 </ul>
 </div>

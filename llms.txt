@@ -9,7 +9,17 @@ identified by code (`HAK001`, …).
 
 ## Installation
 
-Install from GitHub:
+Install from the Hakai R-universe:
+
+``` r
+
+install.packages(
+  "kelpbiodata",
+  repos = c("https://hakaiinstitute.r-universe.dev", getOption("repos"))
+)
+```
+
+Or install from GitHub:
 
 ``` r
 
@@ -67,7 +77,7 @@ citation("kelpbiodata")
 #> packages its datasets are built from:
 #> 
 #>   Dalgarno S (2026). _kelpbiodata: Kelp Biomass Data and Reference
-#>   Model Fits for 'kelpbio'_. R package version 0.0.0.9000,
+#>   Model Fits for 'kelpbio'_. R package version 0.2.0,
 #>   <https://github.com/HakaiInstitute/kelpbiodata>.
 #> 
 #>   Pontier O, Burt J, Okamoto D, Hessing-Lewis M (2026). "Nereocystis
