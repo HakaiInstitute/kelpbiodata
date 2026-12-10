@@ -6,6 +6,10 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/HakaiInstitute/kelpbiodata/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/HakaiInstitute/kelpbiodata/actions/workflows/R-CMD-check.yaml)
+[![R-universe
+version](https://hakaiinstitute.r-universe.dev/kelpbiodata/badges/version)](https://hakaiinstitute.r-universe.dev/kelpbiodata)
+[![R-universe
+status](https://hakaiinstitute.r-universe.dev/kelpbiodata/badges/checks)](https://hakaiinstitute.r-universe.dev/kelpbiodata)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
@@ -19,7 +23,16 @@ identified by code (`HAK001`, …).
 
 ## Installation
 
-Install from GitHub:
+Install from the Hakai R-universe:
+
+``` r
+install.packages(
+  "kelpbiodata",
+  repos = c("https://hakaiinstitute.r-universe.dev", getOption("repos"))
+)
+```
+
+Or install from GitHub:
 
 ``` r
 # install.packages("pak")
@@ -72,7 +85,7 @@ citation("kelpbiodata")
 #> packages its datasets are built from:
 #> 
 #>   Dalgarno S (2026). _kelpbiodata: Kelp Biomass Data and Reference
-#>   Model Fits for 'kelpbio'_. R package version 0.0.0.9000,
+#>   Model Fits for 'kelpbio'_. R package version 0.2.0,
 #>   <https://github.com/HakaiInstitute/kelpbiodata>.
 #> 
 #>   Pontier O, Burt J, Okamoto D, Hessing-Lewis M (2026). "Nereocystis
